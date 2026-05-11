@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AUTO PARTS 4087 — Запчасти ва Хизмат дар Кушониён</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Barlow+Condensed:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root {
+    --red: #e8000f;
+    --red-dark: #b0000b;
+    --red-glow: rgba(232, 0, 15, 0.35);
+    --gold: #c8a227;
+    --dark: #0a0a0b;
+    --dark2: #111114;
+    --dark3: #18181d;
+    --dark4: #222228;
+    --dark5: #2e2e36;
+    --steel: #3a3a44;
+    --text: #f0eff0;
+    --text-muted: #8a8a96;
+    --text-dim: #55555f;
+    --border: rgba(255,255,255,0.07);
+    --border-bright: rgba(255,255,255,0.14);
+    --radius: 4px;
+    --radius-lg: 8px;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;font-size:16px;}
+  body{
+    background:var(--dark);
+    color:var(--text);
+    font-family:'Barlow',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* ═══════════════════════════════ NOISE OVERLAY */
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none;z-index:9999;opacity:.5;
+  }
+
+  /* ═══════════════════════════════ SCROLLBAR */
+  ::-webkit-scrollbar{width:4px;}
+  ::-webkit-scrollbar-track{background:var(--dark2);}
+  ::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
+
+  /* ═══════════════════════════════ TYPOGRAPHY */
+  .font-display{font-family:'Bebas Neue',sans-serif;letter-spacing:0.05em;}
+  .font-cond{font-family:'Barlow Condensed',sans-serif;}
+
+  /* ═══════════════════════════════ NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    background:rgba(10,10,11,0.92);
+    backdrop-filter:blur(16px) saturate(1.2);
+    border-bottom:1px solid var(--border);
+    transition:all .3s;
+  }
+  nav.scrolled{
+    border-bottom-color:var(--red);
+    box-shadow:0 4px 40px rgba(0,0,0,.6),0 1px 0 var(--red);
+  }
+  .nav-inner{
+    max-width:1280px;margin:0 auto;
+    padding:0 1.5rem;
+    height:64px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-logo{
+    display:flex;align-items:center;gap:.6rem;
+    text-decoration:none;
+  }
+  .nav-logo-icon{
+    width:38px;height:38px;
+    background:var(--red);
+    display:flex;align-items:center;justify-content:center;
+    clip-path:polygon(0 0,100% 0,100% 75%,87% 100%,0 100%);
+    font-size:1.1rem;color:white;
+    flex-shrink:0;
+  }
+  .nav-logo-text{
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:.06em;
+    font-size:1.45rem;
+    line-height:1;
+    color:var(--text);
+  }
+  .nav-logo-text span{color:var(--red);}
+  .nav-links{
+    display:flex;align-items:center;gap:.25rem;
+    list-style:none;
+  }
+  .nav-links a{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;font-size:.95rem;
+    letter-spacing:.08em;text-transform:uppercase;
+    color:var(--text-muted);
+    text-decoration:none;
+    padding:.5rem .85rem;
+    border-radius:var(--radius);
+    transition:all .25s;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a::after{
+    content:'';
+    position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+    height:2px;width:0;background:var(--red);
+    transition:width .3s;border-radius:1px;
+  }
+  .nav-links a:hover::after{width:70%;}
+  .nav-cta{
+    background:var(--red);color:white !important;
+    padding:.5rem 1.2rem !important;
+    font-weight:700 !important;
+    transition:background .25s, transform .2s !important;
+  }
+  .nav-cta:hover{background:var(--red-dark) !important;transform:translateY(-1px);}
+  .nav-cta::after{display:none !important;}
+
+  /* Mobile menu */
+  .hamburger{
+    display:none;flex-direction:column;gap:5px;cursor:pointer;
+    background:none;border:none;padding:.4rem;
+  }
+  .hamburger span{
+    display:block;width:24px;height:2px;
+    background:var(--text);border-radius:2px;
+    transition:all .3s;
+  }
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* ═══════════════════════════════ HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:0;
+    position:relative;overflow:hidden;
+    background:var(--dark);
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(232,0,15,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 10% 60%, rgba(200,162,39,0.06) 0%, transparent 50%),
+      linear-gradient(160deg, #0f0f13 0%, #0a0a0b 100%);
+  }
+  /* Grid pattern */
+  .hero-grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size:50px 50px;
+    mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+  }
+  /* Diagonal stripe accent */
+  .hero-stripe{
+    position:absolute;
+    right:-60px;top:0;bottom:0;
+    width:340px;
+    background:repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(232,0,15,.04) 18px,
+      rgba(232,0,15,.04) 20px
+    );
+    pointer-events:none;
+  }
+  .hero-content{
+    position:relative;z-index:2;
+    max-width:1280px;margin:0 auto;
+    padding:7rem 1.5rem 5rem;
+    width:100%;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:rgba(232,0,15,.12);
+    border:1px solid rgba(232,0,15,.35);
+    color:var(--red);
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:.8rem;
+    letter-spacing:.15em;text-transform:uppercase;
+    padding:.35rem .85rem;border-radius:2px;
+    margin-bottom:1.8rem;
+    animation:fadeUp .6s ease both;
+  }
+  .hero-badge i{font-size:.65rem;}
+  .hero-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(3.5rem,10vw,9rem);
+    line-height:.92;
+    letter-spacing:.03em;
+    margin-bottom:1rem;
+    animation:fadeUp .7s .1s ease both;
+  }
+  .hero-title em{
+    font-style:normal;
+    color:var(--red);
+    position:relative;
+  }
+  .hero-title .outline{
+    -webkit-text-stroke:2px rgba(255,255,255,.18);
+    color:transparent;
+  }
+  .hero-desc{
+    font-size:1.1rem;
+    color:var(--text-muted);
+    max-width:480px;
+    margin-bottom:2.5rem;
+    animation:fadeUp .7s .2s ease both;
+    font-weight:400;
+    line-height:1.75;
+  }
+  .hero-actions{
+    display:flex;flex-wrap:wrap;gap:.8rem;
+    animation:fadeUp .7s .3s ease both;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:1rem;
+    letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;border:none;cursor:pointer;
+    padding:.85rem 2rem;
+    border-radius:var(--radius);
+    transition:all .25s;
+    position:relative;overflow:hidden;
+  }
+  .btn-red{
+    background:var(--red);color:white;
+    box-shadow:0 4px 24px rgba(232,0,15,.3);
+  }
+  .btn-red:hover{
+    background:var(--red-dark);
+    box-shadow:0 8px 32px rgba(232,0,15,.45);
+    transform:translateY(-2px);
+  }
+  .btn-outline{
+    background:transparent;color:var(--text);
+    border:1px solid var(--border-bright);
+  }
+  .btn-outline:hover{
+    background:rgba(255,255,255,.05);
+    border-color:rgba(255,255,255,.3);
+  }
+  .hero-stats{
+    position:relative;z-index:2;
+    border-top:1px solid var(--border);
+    background:rgba(0,0,0,.35);
+    backdrop-filter:blur(12px);
+  }
+  .hero-stats-inner{
+    max-width:1280px;margin:0 auto;
+    padding:1.5rem;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:0;
+  }
+  .stat-item{
+    padding:1rem 1.5rem;
+    border-right:1px solid var(--border);
+    animation:fadeUp .7s .4s ease both;
+  }
+  .stat-item:last-child{border-right:none;}
+  .stat-num{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:2.4rem;
+    color:var(--red);
+    line-height:1;
+    letter-spacing:.03em;
+  }
+  .stat-label{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.78rem;
+    letter-spacing:.12em;text-transform:uppercase;
+    color:var(--text-muted);
+    margin-top:.2rem;
+  }
+
+  /* ═══════════════════════════════ SECTIONS */
+  section{padding:6rem 1.5rem;}
+  .container{max-width:1280px;margin:0 auto;}
+  .section-label{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:.78rem;
+    letter-spacing:.2em;text-transform:uppercase;
+    color:var(--red);margin-bottom:.75rem;
+    display:flex;align-items:center;gap:.6rem;
+  }
+  .section-label::before{
+    content:'';
+    display:block;width:24px;height:2px;background:var(--red);
+    border-radius:1px;
+  }
+  .section-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(2.2rem,5vw,3.8rem);
+    letter-spacing:.04em;
+    line-height:1;
+    margin-bottom:1rem;
+  }
+  .section-sub{
+    color:var(--text-muted);
+    font-size:1rem;max-width:520px;
+    margin-bottom:3rem;
+    line-height:1.7;
+  }
+
+  /* ═══════════════════════════════ WHY US */
+  .why{background:var(--dark2);}
+  .why-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    margin-top:3rem;
+  }
+  .why-card{
+    background:var(--dark2);
+    padding:2.5rem 2rem;
+    position:relative;overflow:hidden;
+    transition:background .3s;
+  }
+  .why-card:hover{background:var(--dark3);}
+  .why-card::before{
+    content:'';
+    position:absolute;top:0;left:0;right:0;height:3px;
+    background:var(--red);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .4s cubic-bezier(.4,0,.2,1);
+  }
+  .why-card:hover::before{transform:scaleX(1);}
+  .why-icon{
+    width:52px;height:52px;
+    background:rgba(232,0,15,.1);
+    border:1px solid rgba(232,0,15,.2);
+    border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;color:var(--red);
+    margin-bottom:1.5rem;
+    transition:all .3s;
+  }
+  .why-card:hover .why-icon{
+    background:rgba(232,0,15,.18);
+    box-shadow:0 0 20px rgba(232,0,15,.2);
+  }
+  .why-card h3{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:1.2rem;
+    letter-spacing:.03em;
+    margin-bottom:.6rem;
+  }
+  .why-card p{
+    font-size:.9rem;color:var(--text-muted);
+    line-height:1.65;
+  }
+
+  /* ═══════════════════════════════ PRODUCTS */
+  .products{background:var(--dark);}
+  .products-filter{
+    display:flex;flex-wrap:wrap;gap:.5rem;
+    margin-bottom:2.5rem;
+  }
+  .filter-btn{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;font-size:.85rem;
+    letter-spacing:.08em;text-transform:uppercase;
+    background:transparent;
+    border:1px solid var(--border-bright);
+    color:var(--text-muted);
+    padding:.45rem 1rem;border-radius:2px;
+    cursor:pointer;transition:all .25s;
+  }
+  .filter-btn:hover,.filter-btn.active{
+    background:var(--red);border-color:var(--red);
+    color:white;
+  }
+  .products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:1.5rem;
+  }
+  .product-card{
+    background:var(--dark3);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    transition:all .4s cubic-bezier(.4,0,.2,1);
+    position:relative;cursor:pointer;
+  }
+  .product-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(232,0,15,.4);
+    box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1px rgba(232,0,15,.15);
+  }
+  .product-thumb{
+    height:180px;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+    background:var(--dark4);
+  }
+  .product-thumb-bg{
+    position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 120%, rgba(232,0,15,.12) 0%, transparent 60%);
+  }
+  .product-thumb i{
+    font-size:3.5rem;
+    color:rgba(232,0,15,.7);
+    position:relative;z-index:1;
+    transition:transform .4s,color .3s;
+    filter:drop-shadow(0 4px 16px rgba(232,0,15,.3));
+  }
+  .product-card:hover .product-thumb i{
+    transform:scale(1.1) translateY(-4px);
+    color:var(--red);
+    filter:drop-shadow(0 8px 24px rgba(232,0,15,.5));
+  }
+  .product-badge{
+    position:absolute;top:.8rem;right:.8rem;
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:.72rem;
+    letter-spacing:.1em;text-transform:uppercase;
+    background:var(--red);color:white;
+    padding:.25rem .6rem;border-radius:2px;
+  }
+  .product-body{padding:1.5rem;}
+  .product-cat{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;font-size:.75rem;
+    letter-spacing:.15em;text-transform:uppercase;
+    color:var(--text-dim);margin-bottom:.35rem;
+  }
+  .product-name{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:1.3rem;
+    letter-spacing:.02em;
+    margin-bottom:1rem;
+  }
+  .product-footer{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:.5rem;
+  }
+  .product-price{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.8rem;letter-spacing:.04em;
+    color:var(--red);line-height:1;
+  }
+  .product-price small{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.9rem;color:var(--text-muted);
+    font-weight:400;letter-spacing:0;
+  }
+  .btn-buy{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:.85rem;letter-spacing:.06em;
+    text-transform:uppercase;
+    background:transparent;
+    border:1px solid rgba(232,0,15,.4);
+    color:var(--red);
+    padding:.5rem 1rem;border-radius:var(--radius);
+    cursor:pointer;transition:all .25s;
+    white-space:nowrap;
+  }
+  .btn-buy:hover{
+    background:var(--red);border-color:var(--red);color:white;
+    box-shadow:0 4px 16px rgba(232,0,15,.3);
+  }
+
+  /* ═══════════════════════════════ ABOUT */
+  .about{background:var(--dark2);}
+  .about-layout{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:5rem;align-items:start;
+  }
+  .about-visual{
+    position:sticky;top:100px;
+  }
+  .about-card-main{
+    background:var(--dark3);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:2.5rem;
+    position:relative;overflow:hidden;
+  }
+  .about-card-main::after{
+    content:'4087';
+    position:absolute;right:-20px;bottom:-30px;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:8rem;letter-spacing:.05em;
+    color:rgba(255,255,255,.03);
+    pointer-events:none;line-height:1;
+  }
+  .about-avatar{
+    width:64px;height:64px;
+    background:linear-gradient(135deg,var(--red) 0%,#7a0008 100%);
+    border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;color:white;
+    margin-bottom:1.5rem;
+  }
+  .about-name{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.6rem;letter-spacing:.05em;
+    margin-bottom:.25rem;
+  }
+  .about-role{
+    font-size:.85rem;color:var(--text-muted);
+    font-family:'Barlow Condensed',sans-serif;
+    letter-spacing:.1em;text-transform:uppercase;
+    margin-bottom:1.5rem;
+  }
+  .about-divider{
+    height:1px;background:var(--border);margin:1.5rem 0;
+  }
+  .about-meta-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+  }
+  .about-meta-item label{
+    display:block;font-size:.72rem;
+    font-family:'Barlow Condensed',sans-serif;
+    letter-spacing:.15em;text-transform:uppercase;
+    color:var(--text-dim);margin-bottom:.25rem;
+  }
+  .about-meta-item span{
+    font-size:.95rem;font-weight:600;color:var(--text);
+  }
+  .about-info{display:flex;flex-direction:column;gap:1rem;}
+  .info-row{
+    background:var(--dark3);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:1.5rem;
+    display:flex;gap:1.2rem;align-items:flex-start;
+    transition:all .3s;
+  }
+  .info-row:hover{
+    border-color:rgba(232,0,15,.3);
+    background:var(--dark4);
+  }
+  .info-row-icon{
+    width:40px;height:40px;flex-shrink:0;
+    background:rgba(232,0,15,.1);
+    border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;color:var(--red);
+  }
+  .info-row-label{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--text-dim);margin-bottom:.2rem;
+  }
+  .info-row-val{font-size:.95rem;font-weight:600;line-height:1.5;}
+
+  /* ═══════════════════════════════ CONTACT */
+  .contact{background:var(--dark);}
+  .contact-layout{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:4rem;align-items:start;
+  }
+  .contact-phones{
+    display:flex;flex-direction:column;gap:.8rem;
+    margin-top:2rem;
+  }
+  .phone-card{
+    display:flex;align-items:center;gap:1.2rem;
+    background:var(--dark3);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:1.2rem 1.5rem;
+    text-decoration:none;
+    transition:all .3s;
+  }
+  .phone-card:hover{
+    border-color:rgba(232,0,15,.4);
+    background:var(--dark4);
+    transform:translateX(4px);
+  }
+  .phone-icon{
+    width:44px;height:44px;flex-shrink:0;
+    background:var(--red);border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;color:white;
+  }
+  .phone-num{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:1.25rem;font-weight:700;
+    letter-spacing:.04em;color:var(--text);
+  }
+  .phone-type{
+    font-size:.75rem;color:var(--text-muted);
+    letter-spacing:.08em;text-transform:uppercase;
+    font-family:'Barlow Condensed',sans-serif;
+    margin-top:.15rem;
+  }
+  .contact-map{
+    background:var(--dark3);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+  }
+  .map-placeholder{
+    height:280px;
+    background:var(--dark4);
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:1rem;
+    position:relative;overflow:hidden;
+  }
+  .map-placeholder::before{
+    content:'';position:absolute;inset:0;
+    background:
+      linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:30px 30px;
+  }
+  .map-pin{
+    width:54px;height:54px;
+    background:var(--red);
+    border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 6px rgba(232,0,15,.2),0 0 0 12px rgba(232,0,15,.1);
+    animation:pinPulse 2s ease-in-out infinite;
+    position:relative;z-index:1;
+  }
+  .map-pin i{
+    transform:rotate(45deg);
+    font-size:1.1rem;color:white;
+  }
+  .map-address{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:1.1rem;font-weight:700;
+    letter-spacing:.05em;text-align:center;
+    position:relative;z-index:1;
+  }
+  .map-address small{
+    display:block;
+    font-size:.8rem;color:var(--text-muted);
+    font-weight:400;letter-spacing:.1em;text-transform:uppercase;
+    margin-top:.2rem;
+  }
+  .map-bottom{
+    padding:1.2rem 1.5rem;
+    display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid var(--border);
+  }
+  .hours{
+    font-size:.85rem;color:var(--text-muted);
+    font-family:'Barlow Condensed',sans-serif;
+    letter-spacing:.05em;
+  }
+  .hours strong{color:var(--text);}
+  .open-badge{
+    background:rgba(16,185,129,.15);
+    border:1px solid rgba(16,185,129,.3);
+    color:#10b981;
+    font-size:.75rem;font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:.3rem .7rem;border-radius:2px;
+    display:flex;align-items:center;gap:.4rem;
+  }
+  .open-badge::before{
+    content:'';width:6px;height:6px;
+    background:#10b981;border-radius:50%;
+    animation:blink 1.5s ease infinite;
+  }
+
+  /* ═══════════════════════════════ FOOTER */
+  footer{
+    background:var(--dark2);
+    border-top:1px solid var(--border);
+    padding:3rem 1.5rem;
+  }
+  .footer-inner{
+    max-width:1280px;margin:0 auto;
+    display:grid;grid-template-columns:1.5fr 1fr 1fr;
+    gap:3rem;margin-bottom:2.5rem;
+  }
+  .footer-brand .nav-logo{display:inline-flex;margin-bottom:1rem;}
+  .footer-brand p{
+    font-size:.9rem;color:var(--text-muted);
+    line-height:1.7;max-width:280px;
+  }
+  footer h5{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:.85rem;
+    letter-spacing:.15em;text-transform:uppercase;
+    color:var(--text-muted);margin-bottom:1.2rem;
+  }
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:.6rem;}
+  footer ul li a{
+    color:var(--text-muted);text-decoration:none;
+    font-size:.9rem;
+    transition:color .25s;
+    display:flex;align-items:center;gap:.5rem;
+  }
+  footer ul li a:hover{color:var(--red);}
+  footer ul li a i{font-size:.7rem;color:var(--red);}
+  .footer-bottom{
+    border-top:1px solid var(--border);
+    padding-top:1.5rem;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:1rem;
+  }
+  .footer-bottom p{
+    font-size:.82rem;color:var(--text-dim);
+    font-family:'Barlow Condensed',sans-serif;
+    letter-spacing:.04em;
+  }
+  .footer-bottom a{color:var(--red);text-decoration:none;}
+
+  /* ═══════════════════════════════ MODAL */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:2000;
+    background:rgba(0,0,0,.8);backdrop-filter:blur(8px);
+    display:flex;align-items:center;justify-content:center;
+    padding:1.5rem;
+    opacity:0;pointer-events:none;
+    transition:opacity .3s;
+  }
+  .modal-overlay.open{opacity:1;pointer-events:all;}
+  .modal{
+    background:var(--dark3);
+    border:1px solid var(--border-bright);
+    border-radius:var(--radius-lg);
+    padding:2.5rem;
+    max-width:440px;width:100%;
+    position:relative;
+    transform:translateY(20px);
+    transition:transform .3s;
+  }
+  .modal-overlay.open .modal{transform:translateY(0);}
+  .modal-close{
+    position:absolute;top:1rem;right:1rem;
+    background:none;border:none;cursor:pointer;
+    color:var(--text-muted);font-size:1.2rem;
+    transition:color .25s;padding:.3rem;
+  }
+  .modal-close:hover{color:var(--text);}
+  .modal-icon{
+    width:56px;height:56px;
+    background:rgba(232,0,15,.12);border-radius:var(--radius-lg);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.5rem;color:var(--red);
+    margin-bottom:1.5rem;
+  }
+  .modal h3{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.8rem;letter-spacing:.05em;
+    margin-bottom:.5rem;
+  }
+  .modal p{
+    color:var(--text-muted);font-size:.95rem;
+    line-height:1.65;margin-bottom:2rem;
+  }
+  .modal-phones{display:flex;flex-direction:column;gap:.6rem;}
+  .modal-phone{
+    display:flex;align-items:center;gap:.85rem;
+    background:var(--dark4);border-radius:var(--radius);
+    padding:1rem 1.2rem;
+    text-decoration:none;color:var(--text);
+    transition:background .25s;
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:1.15rem;
+    letter-spacing:.04em;
+  }
+  .modal-phone:hover{background:var(--steel);}
+  .modal-phone i{color:var(--red);font-size:.9rem;}
+
+  /* ═══════════════════════════════ TOAST */
+  .toast{
+    position:fixed;bottom:2rem;left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:var(--dark4);
+    border:1px solid var(--border-bright);
+    border-radius:var(--radius);
+    padding:1rem 1.5rem;
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;font-size:1rem;
+    letter-spacing:.04em;
+    display:flex;align-items:center;gap:.75rem;
+    z-index:3000;
+    transition:transform .4s cubic-bezier(.4,0,.2,1);
+    white-space:nowrap;
+    box-shadow:0 8px 32px rgba(0,0,0,.6);
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+  .toast i{color:var(--red);}
+
+  /* ═══════════════════════════════ MOBILE NAV DRAWER */
+  .mobile-nav{
+    position:fixed;inset:0;z-index:999;
+    background:var(--dark2);
+    padding:5rem 2rem 2rem;
+    transform:translateX(100%);
+    transition:transform .35s cubic-bezier(.4,0,.2,1);
+    display:flex;flex-direction:column;gap:.5rem;
+  }
+  .mobile-nav.open{transform:translateX(0);}
+  .mobile-nav a{
+    display:block;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:2rem;letter-spacing:.06em;
+    color:var(--text);text-decoration:none;
+    padding:1rem 0;
+    border-bottom:1px solid var(--border);
+    transition:color .25s,padding-left .25s;
+  }
+  .mobile-nav a:hover{color:var(--red);padding-left:.5rem;}
+
+  /* ═══════════════════════════════ ANIMATIONS */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes pinPulse{
+    0%,100%{box-shadow:0 0 0 6px rgba(232,0,15,.2),0 0 0 12px rgba(232,0,15,.1);}
+    50%{box-shadow:0 0 0 10px rgba(232,0,15,.15),0 0 0 20px rgba(232,0,15,.05);}
+  }
+  @keyframes blink{
+    0%,100%{opacity:1;}50%{opacity:.4;}
+  }
+  .reveal{
+    opacity:0;transform:translateY(24px);
+    transition:opacity .6s ease,transform .6s ease;
+  }
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ═══════════════════════════════ RESPONSIVE */
+  @media(max-width:900px){
+    .about-layout,.contact-layout{grid-template-columns:1fr;}
+    .about-visual{position:static;}
+    .footer-inner{grid-template-columns:1fr 1fr;}
+    .footer-brand{grid-column:1/-1;}
+  }
+  @media(max-width:680px){
+    .nav-links{display:none;}
+    .hamburger{display:flex;}
+    .hero-stats-inner{grid-template-columns:repeat(2,1fr);}
+    .stat-item:nth-child(2){border-right:none;}
+    .stat-item:nth-child(3){border-top:1px solid var(--border);}
+    .footer-inner{grid-template-columns:1fr;}
+    .footer-brand{grid-column:auto;}
+    .footer-bottom{flex-direction:column;text-align:center;}
+    section{padding:4rem 1.25rem;}
+  }
+  @media(max-width:480px){
+    .hero-title{font-size:3.2rem;}
+    .about-meta-grid{grid-template-columns:1fr;}
+    .products-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════ NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fas fa-wrench"></i></div>
+      <div class="nav-logo-text">Auto Parts <span>4087</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#why">Хизматҳо</a></li>
+      <li><a href="#products">Запчасти</a></li>
+      <li><a href="#about">Дар Бораи Мо</a></li>
+      <li><a href="#contact" class="nav-cta">Тамос</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav Drawer -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#why" onclick="closeMenu()">Хизматҳо</a>
+  <a href="#products" onclick="closeMenu()">Запчасти</a>
+  <a href="#about" onclick="closeMenu()">Дар Бораи Мо</a>
+  <a href="#contact" onclick="closeMenu()">Тамос</a>
+</div>
+
+<!-- ════════════════════════════════ HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-content container">
+    <div class="hero-badge"><i class="fas fa-circle"></i> Кушониён — Блок 17</div>
+    <h1 class="hero-title">
+      АВТО<br>
+      <em>ЗАПЧАСТИ</em><br>
+      <span class="outline">СИФАТА</span>
+    </h1>
+    <p class="hero-desc">
+      Маҳзани запчасти ва хизматрасонии мошин дар Кушониён.
+      Расонидан бо Toyota Voxy. Нархҳои дастрас.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-red"><i class="fas fa-bolt"></i> Запчасти бубинед</a>
+      <a href="#contact" class="btn btn-outline"><i class="fas fa-phone"></i> Занг занед</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">500<span style="color:var(--text-muted);font-size:1.4rem">+</span></div>
+        <div class="stat-label">Намуди запчасти</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Шуморо занг мезанем</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24<span style="color:var(--text-muted);font-size:1.4rem">/7</span></div>
+        <div class="stat-label">Дастрасӣ</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span style="color:var(--text-muted);font-size:1.4rem">%</span></div>
+        <div class="stat-label">Сифати кафолатӣ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ WHY -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-label">Бартариҳои мо</div>
+    <h2 class="section-title">Чаро мо?</h2>
+    <p class="section-sub">Мо маҳзани эҳтиётӣ ва расонидани машин бо таҷрибаи солҳо ва хизмати боэтимод ҳастем.</p>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-truck-fast"></i></div>
+        <h3>Расонидани Тез</h3>
+        <p>Toyota Voxy — мошини расонидани мо дар тамоми Кушониён. Фармоиш дихед ва мунтазир шавед.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3>Сифати Кафолатӣ</h3>
+        <p>Ҳама запчасти аз манбаъҳои боваринок. Мо тасдиқ мекунем ки молҳои мо сифати баланд доранд.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-tag"></i></div>
+        <h3>Нархҳои Дастрас</h3>
+        <p>Нархҳои рақобатӣ ва дустонае барои ҳамаи мизоҷон. Мо бо шумо гуфтугу мекунем.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-headset"></i></div>
+        <h3>Маслиҳати Мутахассис</h3>
+        <p>Соҳиб Бобоев Баҳриддин шахсан ба шумо маслиҳат медиҳад. Ҳар суол — ҷавоби фавран.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-label">Каталоги мо</div>
+    <h2 class="section-title">Запчасти Популяр</h2>
+    <p class="section-sub">Фармоиш дихед — мо расонида медихем. Ё шахсан биёед ба Блок 17.</p>
+    <div class="products-filter">
+      <button class="filter-btn active" onclick="filterProducts('all',this)">Ҳама</button>
+      <button class="filter-btn" onclick="filterProducts('motor',this)">Мотор</button>
+      <button class="filter-btn" onclick="filterProducts('brake',this)">Фармон</button>
+      <button class="filter-btn" onclick="filterProducts('electric',this)">Барқ</button>
+      <button class="filter-btn" onclick="filterProducts('body',this)">Бадан</button>
+    </div>
+    <div class="products-grid reveal" id="products-grid">
+
+      <div class="product-card" data-cat="motor">
+        <div class="product-thumb">
+          <div class="product-thumb-bg"></div>
+          <i class="fas fa-droplet"></i>
+          <span class="product-badge">Маъмул</span>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Мотор</div>
+          <div class="product-name">Ровғани Мошин</div>
+          <div class="product-footer">
+            <div class="product-price">200 <small>сомонӣ</small></div>
+            <button class="btn-buy" onclick="orderProduct('Ровғани Мошин',200)">Фармоиш</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="motor">
+        <div class="product-thumb">
+          <div class="product-thumb-bg"></div>
+          <i class="fas fa-filter"></i>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Мотор</div>
+          <div class="product-name">Фильтри Ҳава</div>
+          <div class="product-footer">
+            <div class="product-price">150 <small>сомонӣ</small></div>
+            <button class="btn-buy" onclick="orderProduct('Фильтри Ҳава',150)">Фармоиш</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="motor">
+        <div class="product-thumb">
+          <div class="product-thumb-bg"></div>
+          <i class="fas fa-gear"></i>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Мотор</div>
+          <div class="product-name">Обнумка</div>
+          <div class="product-footer">
+            <div class="product-price">250 <small>сомонӣ</small></div>
+            <button class="btn-buy" onclick="orderProduct('Обнумка',250)">Фармоиш</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="brake">
+        <div class="product-thumb">
+          <div class="product-thumb-bg"></div>
+          <i class="fas fa-circle-dot"></i>
+          <span class="product-badge">Зарурӣ</span>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Фармон</div>
+          <div class="product-name">Колодкаи Фармон</div>
+          <div class="product-footer">
+            <div class="product-price">320 <small>сомонӣ</small></div>
+            <button class="btn-buy" onclick="orderProduct('Колодкаи Фармон',320)">Фармоиш</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="motor">
+        <div class="product-thumb">
+          <div class="product-thumb-bg"></div>
+          <i class="fas fa-ring"></i>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Мотор</div>
+          <div class="product-name">Ремни Мошин</div>
+          <div class="product-footer">
+            <div class="product-price">180 <small>сомонӣ</small></div>
+            <button class="btn-buy" onclick="orderProduct('Ремни Мошин',180)">Фармоиш</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="electric">
+        <div class="product-thumb">
+          <div class="product-thumb-bg"></div>
+          <i class="fas fa-lightbulb"></i>
+          <span class="product-badge">LED</span>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Барқ</div>
+          <div class="product-name">Чарағҳои LED</div>
+          <div class="product-footer">
+            <div class="product-price">300 <small>сомонӣ</small></div>
+            <button class="btn-buy" onclick="orderProduct('Чарағҳои LED',300)">Фармоиш</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="body">
+        <div class="product-thumb">
+          <div class="product-thumb-bg"></div>
+          <i class="fas fa-car-side"></i>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Бадан</div>
+          <div class="product-name">Коркурди Буферҳо</div>
+          <div class="product-footer">
+            <div class="product-price">350 <small>сомонӣ</small></div>
+            <button class="btn-buy" onclick="orderProduct('Коркурди Буферҳо',350)">Фармоиш</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="electric">
+        <div class="product-thumb">
+          <div class="product-thumb-bg"></div>
+          <i class="fas fa-battery-full"></i>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Барқ</div>
+          <div class="product-name">Батареяи Мошин</div>
+          <div class="product-footer">
+            <div class="product-price">450 <small>сомонӣ</small></div>
+            <button class="btn-buy" onclick="orderProduct('Батареяи Мошин',450)">Фармоиш</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="brake">
+        <div class="product-thumb">
+          <div class="product-thumb-bg"></div>
+          <i class="fas fa-circle-half-stroke"></i>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Фармон</div>
+          <div class="product-name">Диски Фармон</div>
+          <div class="product-footer">
+            <div class="product-price">280 <small>сомонӣ</small></div>
+            <button class="btn-buy" onclick="orderProduct('Диски Фармон',280)">Фармоиш</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-visual">
+        <div class="section-label">Ширкати мо</div>
+        <h2 class="section-title" style="margin-bottom:1.5rem">Дар Бораи<br>Auto Parts 4087</h2>
+        <div class="about-card-main reveal">
+          <div class="about-avatar"><i class="fas fa-user-tie"></i></div>
+          <div class="about-name">Бобоев Баҳриддин</div>
+          <div class="about-role">Соҳиб ва Мутахассис</div>
+          <div class="about-divider"></div>
+          <div class="about-meta-grid">
+            <div class="about-meta-item">
+              <label>Ҷойгиршавӣ</label>
+              <span>Кушониён, Блок 17</span>
+            </div>
+            <div class="about-meta-item">
+              <label>Расонидан</label>
+              <span>Toyota Voxy</span>
+            </div>
+            <div class="about-meta-item">
+              <label>Шогирдон</label>
+              <span>Сухроб, Исфандиёр</span>
+            </div>
+            <div class="about-meta-item">
+              <label>Кор</label>
+              <span>Ҳар рӯз</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-info reveal">
+        <div class="info-row">
+          <div class="info-row-icon"><i class="fas fa-map-pin"></i></div>
+          <div>
+            <div class="info-row-label">Адрес</div>
+            <div class="info-row-val">Кушониён, Блок 17<br><span style="color:var(--text-muted);font-size:.85rem">Дастрасӣ осон аз ҳама тараф</span></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-icon"><i class="fas fa-truck"></i></div>
+          <div>
+            <div class="info-row-label">Расонидан</div>
+            <div class="info-row-val">Toyota Voxy — расонидани хурд ва миёна<br><span style="color:var(--text-muted);font-size:.85rem">Дар тамоми Кушониён ва атрофи он</span></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-icon"><i class="fas fa-users"></i></div>
+          <div>
+            <div class="info-row-label">Дастаи мо</div>
+            <div class="info-row-val">Сухроб ва Исфандиёр<br><span style="color:var(--text-muted);font-size:.85rem">Мутахассисони боназар ва боваринок</span></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-icon"><i class="fas fa-star"></i></div>
+          <div>
+            <div class="info-row-label">Мақсади мо</div>
+            <div class="info-row-val">Сифати баланд, нархи дастрас<br><span style="color:var(--text-muted);font-size:.85rem">Рӯзона хизмат барои ҳама мизоҷон</span></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <div class="info-row-label">Вақти кор</div>
+            <div class="info-row-val">Ҳар рӯз аз субҳ то шом<br><span style="color:var(--text-muted);font-size:.85rem">Занг занед — ҷавоб мегирем</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div>
+        <div class="section-label">Тамос гиред</div>
+        <h2 class="section-title">Бо Мо<br>Занг Занед</h2>
+        <p class="section-sub">Ҳар суол доред? Занг занед — мо ҷавоб медиҳем ва фармоишатонро қабул мекунем.</p>
+        <div class="contact-phones reveal">
+          <a href="tel:+992918679292" class="phone-card">
+            <div class="phone-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="phone-num">+992 918 679 292</div>
+              <div class="phone-type">Хати асосӣ — Баҳриддин</div>
+            </div>
+          </a>
+          <a href="tel:+992918633975" class="phone-card">
+            <div class="phone-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="phone-num">+992 918 633 975</div>
+              <div class="phone-type">Хати дуюм</div>
+            </div>
+          </a>
+          <a href="tel:+992918717178" class="phone-card">
+            <div class="phone-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="phone-num">+992 918 717 178</div>
+              <div class="phone-type">Хати сеюм</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="contact-map">
+          <div class="map-placeholder">
+            <div class="map-pin"><i class="fas fa-wrench"></i></div>
+            <div class="map-address">
+              Кушониён, Блок 17
+              <small>Точикистон, Душанбе</small>
+            </div>
+          </div>
+          <div class="map-bottom">
+            <div class="hours">
+              <strong>Ҳар рӯз</strong> аз субҳ то шом
+            </div>
+            <div class="open-badge">Кушода</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-wrench"></i></div>
+        <div class="nav-logo-text">Auto Parts <span>4087</span></div>
+      </a>
+      <p>Маҳзани запчасти ва хизматрасонии мошин дар Кушониён. Сифати баланд, нархи дастрас.</p>
+    </div>
+    <div>
+      <h5>Саҳифаҳо</h5>
+      <ul>
+        <li><a href="#why"><i class="fas fa-chevron-right"></i> Хизматҳо</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Запчасти</a></li>
+        <li><a href="#about"><i class="fas fa-chevron-right"></i> Дар бораи мо</a></li>
+        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Тамос</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Тамос</h5>
+      <ul>
+        <li><a href="tel:+992918679292"><i class="fas fa-phone"></i> +992 918 679 292</a></li>
+        <li><a href="tel:+992918633975"><i class="fas fa-phone"></i> +992 918 633 975</a></li>
+        <li><a href="tel:+992918717178"><i class="fas fa-phone"></i> +992 918 717 178</a></li>
+        <li><a href="#contact"><i class="fas fa-map-pin"></i> Кушониён, Блок 17</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom container" style="max-width:100%;padding:0;">
+    <p>&copy; 2026 Auto Parts 4087. Ҳама ҳуқуқҳо ҳифз шудаанд.</p>
+    <p>Сохта бо ғамхорӣ дар <a href="#">Душанбе</a></p>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════ ORDER MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-icon"><i class="fas fa-cart-shopping"></i></div>
+    <h3 id="modal-title">Фармоиш</h3>
+    <p id="modal-desc">Барои харид кардан бо мо тамос гиред:</p>
+    <div class="modal-phones">
+      <a href="tel:+992918679292" class="modal-phone">
+        <i class="fas fa-phone"></i> +992 918 679 292
+      </a>
+      <a href="tel:+992918633975" class="modal-phone">
+        <i class="fas fa-phone"></i> +992 918 633 975
+      </a>
+      <a href="tel:+992918717178" class="modal-phone">
+        <i class="fas fa-phone"></i> +992 918 717 178
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">Рабоб гирифтем!</span>
+</div>
+
+<script>
+// ─── NAV SCROLL
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobile-nav');
+hamburger.addEventListener('click',()=>{
+  hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open')?'hidden':'';
+});
+function closeMenu(){
+  hamburger.classList.remove('open');
+  mobileNav.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ─── SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){t.scrollIntoView({behavior:'smooth'});closeMenu();}
+  });
+});
+
+// ─── REVEAL ON SCROLL
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+    }
+  });
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>io.observe(el));
+
+// ─── PRODUCT FILTER
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card=>{
+    if(cat==='all'||card.dataset.cat===cat){
+      card.style.display='';
+      card.style.animation='fadeUp .4s ease both';
+    } else {
+      card.style.display='none';
+    }
+  });
+}
+
+// ─── ORDER MODAL
+function orderProduct(name,price){
+  document.getElementById('modal-title').textContent = name;
+  document.getElementById('modal-desc').textContent =
+    `Нарх: ${price} сомонӣ — барои фармоиш занг занед:`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modal').addEventListener('click',e=>{
+  if(e.target.id==='modal')closeModal();
+});
+
+// ─── TOAST
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ─── PHONE CLICK TRACKING
+document.querySelectorAll('.phone-card, .modal-phone').forEach(a=>{
+  a.addEventListener('click',()=>showToast('Занг задастед — ташаккур!'));
+});
+
+// ─── COUNTER ANIMATION
+function animateCounters(){
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const txt=el.textContent;
+    const num=parseInt(txt);
+    if(!num)return;
+    let start=0;
+    const end=num;
+    const dur=1200;
+    const step=dur/end;
+    const timer=setInterval(()=>{
+      start+=Math.ceil(end/60);
+      if(start>=end){start=end;clearInterval(timer);}
+      el.firstChild.textContent=start;
+    },step/2);
+  });
+}
+let counted=false;
+const heroObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting&&!counted){
+    counted=true;animateCounters();
+  }
+},{threshold:.5});
+heroObs.observe(document.querySelector('.hero-stats'));
+
+// ─── PRODUCT CARD ENTRANCE
+const cardObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.product-card').forEach((c,i)=>{
+        c.style.animation=`fadeUp .5s ${i*0.07}s ease both`;
+        c.style.opacity='1';
+      });
+    }
+  });
+},{threshold:.05});
+const grid=document.getElementById('products-grid');
+if(grid)cardObs.observe(grid);
+</script>
+</body>
+</html>
